@@ -1,0 +1,22 @@
+[project]
+name = "psws-data-review"
+version = "0.1.0"
+description = "Local Digital RF observation review and labeled feature export"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "beautifulsoup4>=4.12,<5",
+  "digital-rf==2.6.12",
+  "h5py>=3.14,<4",
+  "numpy>=2.3,<3",
+  "plotly>=6,<7",
+  "requests>=2.32,<3",
+  "scipy>=1.16,<2",
+  "streamlit>=1.50,<2",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "scripts"]
+testpaths = ["tests"]

@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+# Research data, derived features, labels, audit reports, and caches stay local.
+/data/
+/Bad-Spectragram/
+/Good-Spectragram/
+/Good-W-Noise/
+
+# Local agent setup and secrets.
+/.agents/
+.env
+.env.*
+.streamlit/secrets.toml
