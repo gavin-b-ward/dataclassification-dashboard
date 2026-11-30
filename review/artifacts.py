@@ -199,6 +199,12 @@ def detail(observation, channel, subchannel, minute, seconds, nfft=256):
                 x[a-left:a-left+n] = read_samples(reader, a, n, channel, subchannel)
             except (OSError, RuntimeError, ValueError) as exc:
                 errors.append(str(exc))
+    return detail_samples(x, fs, nfft, errors)
+
+
+def detail_samples(x, fs, nfft=256, errors=()):
+    """Build the same detail plot from an already-selected complex waveform."""
+    count = len(x)
     # Compute a regular spectrogram without filling gaps. Frames touching a gap
     # or nonfinite sample are explicitly blanked rather than shown as zero power.
     nperseg = min(nfft, count)

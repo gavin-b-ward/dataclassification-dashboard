@@ -11,6 +11,7 @@ from review.catalog import discover
 from review.plots import detail_figure, overview_figure, peak_amplitude_figure
 from review.prefetch import MAX_AHEAD, Prefetcher
 from review.storage import ERROR_TYPES, LABEL_SCHEMA, export_tables, feature_hash, load_labels, upsert_label
+from review.window_ui import run_window_review
 from scripts.sqa import VERSION
 
 ROOT = Path(os.environ.get('PSWS_DATA_ROOT', Path(__file__).resolve().parent)).resolve()
@@ -60,6 +61,9 @@ def preload_status(manager, upcoming, enabled):
 
 
 def run():
+    if st.sidebar.radio('Review mode', ['Observations', 'I/Q windows']) == 'I/Q windows':
+        run_window_review(ROOT)
+        return
     st.title('Observation review')
     st.caption('One station-day at a time · features come from raw Digital RF samples · raw archives stay unchanged')
     observations = load_catalog(str(ROOT))
